@@ -12,7 +12,11 @@ EDA workstream owned by this repository: **B — Edge weights and thresholds** (
 | `fafb` | materialisation 783, annotations v3.2.0, Buhmann synapses | flywire_annotations v3.2.0 | Codex `connections_buhmann_no_threshold.csv.gz` (per neuropil) | none |
 | `malecns` | `male-cns:v1.0` | bulk `body-annotations` + `body-neurotransmitters`; neuPrint for `n_pre`, `n_post`, `roiInfo` | bulk `connectome-weights-…-minconf-0.5-traced-only`; edgeroi from `syn-partners-…-traced-only` | Traced, synapse confidence ≥ 0.5 |
 
-All values live in `config.py` (copied unchanged from the Week 2 Data Conventions).
+All values live in `config.py` (v0.2.0, copied unchanged with `eda_shared` v0.2.0).
+
+Week 4 inputs (Zenodo record 10676866, downloaded by `fetch_fafb`): `proofread_root_ids_783.npy` (the neuron set) and
+`per_neuron_neuropil_count_{pre,post}_783.feather` (FAFB region). MaleCNS region uses the neuPrint roiInfo extract
+(`upstream` + `downstream`, primary ROIs), already cached in `data/raw/malecns/neuprint_traced_roiinfo_v1.0.parquet`.
 
 Bulk download addresses:
 
@@ -27,7 +31,7 @@ Bulk download addresses:
 curl -LsSf https://astral.sh/uv/install.sh | sh     # uv; Homebrew builds Rust from source on Intel macOS
 uv sync                                             # Python 3.12 + locked packages (.venv)
 cp .env.example .env                                # then paste CAVE_TOKEN and NEUPRINT_APPLICATION_CREDENTIALS
-uv run pytest eda_shared/tests                      # 15 tests must pass
+uv run pytest eda_shared/tests                      # 49 tests must pass (eda_shared v0.2.0)
 ```
 
 In VS Code select `.venv` (Python 3.12) as the notebook kernel. Tokens live only in the gitignored `.env`.
@@ -44,8 +48,16 @@ import src
 from src import fetch_fafb, fetch_malecns
 from src.validate import validate_dataset, assert_interchangeable
 fn, fe, fr = fetch_fafb.load()          # downloads raw files on first run
-mn, me, mr = fetch_malecns.load()
+mn, me, mr = fetch_malecns.load_brain() # the MaleCNS brain part: the MaleCNS tables of every analysis
 ```
+
+`uv run python -m src.step0` writes the Step 0 report (`reports/step0_v0.2.0.md` / `.json`) from the cache.
+
+**Week 4 corrections in the fetch code.** `fetch_fafb.fetch_neurons`: `map_super_class` → `align_to_proofread` →
+`region_from_counts` (FlyWire count files) → `add_nt_type_corrected`. `fetch_malecns.fetch_neurons`: `map_super_class` →
+`add_nt_type_corrected`; `fetch_malecns.load_brain`: `malecns_brain_part` (corrections 4 and 6), whose edges are the
+denominator of `relative_weight` (correction 5). The local superclass maps, nerve-cord list and unspecified-region
+workaround were deleted. Analyses use `nt_type_corrected`, never `nt_type`.
 
 | Step | Cold | Warm (cache) |
 |---|---|---|
@@ -53,6 +65,8 @@ mn, me, mr = fetch_malecns.load()
 | MaleCNS neurons (neuPrint roiInfo for 165,122 neurons) | 862 s | — |
 | MaleCNS edges | 20 s, peak RSS 2.9 GB | — |
 | MaleCNS edgeroi (124M synapse rows → 29.4M, DuckDB) | 228 s, peak RSS 2.6 GB | — |
+| FAFB neurons, v0.2.0 (count files, 46M rows) | 130 s, peak RSS 2.7 GB | — |
+| MaleCNS brain part (`malecns_brain_part`) | 132 s, peak RSS 2.7 GB | — |
 | `notebooks/eda_B.ipynb`, all B items, network blocked | — | 159–211 s |
 
 Cache files (D7), in `data/cache/` (gitignored):
@@ -64,38 +78,41 @@ fafb_edgeroi_783_buhmann_min1.parquet
 malecns_neurons_v1.0_traced.parquet
 malecns_edges_v1.0_traced_min1_conf0.5.parquet
 malecns_edgeroi_v1.0_traced_min1_conf0.5.parquet
+malecns_neurons_brain_v1.0_traced.parquet                  # brain part (v0.2.0)
+malecns_edges_brain_v1.0_traced_min1_conf0.5.parquet
+malecns_edgeroi_brain_v1.0_traced_min1_conf0.5.parquet
+malecns_brain_part_report_v1.0.json                        # Step 0 counts from malecns_brain_part
+v0.1.1/                                                    # the pre-correction neuron tables, kept
 ```
 
-## Step 0 counts
+## Step 0 counts (corrected tables, eda_shared v0.2.0)
 
-| Table | Expected | This repository |
-|---|---|---|
-| fafb neurons | 139,248 | 139,262 (see note 1) |
-| fafb edges ≥ 5 | 2,700,513 | **2,700,513** |
-| fafb edges, τ = 1 | — | 15,091,983 (54,492,922 synapses) |
-| fafb edgeroi rows | — | 16,847,997 |
-| malecns edgeroi rows | — | 29,436,294 (per-pair sums equal edges for all 25,563,096 pairs) |
-| malecns neurons | 165,122 | **165,122** |
-| malecns edges ≥ 5 | one agreed number | **6,235,649** (self-connections dropped; 6,235,682 with them) |
-| malecns edges, τ = 1 | 25.56M | 25,563,096 (25,563,197 rows before dropping self-connections) |
-| self-connections dropped | fafb 0, malecns 101 | fafb 0, malecns 101 |
+| Quantity | This repository |
+|---|---|
+| FAFB neurons | 139,255 = 139,241 kept + 14 added; 7 dropped (of 139,248 annotation rows) |
+| FAFB superclasses | optic 77,537; central 32,383; sensory 16,904; visual_projection 8,038; ascending 1,750; descending 1,303; sensory_ascending 612; visual_centrifugal 524; motor 110; endocrine 80; unknown 14 |
+| FAFB edges | τ = 1: 15,091,983 (54,492,922 synapses); ≥ 5: 2,700,513 |
+| FAFB region | 78 values; ties 232; unknown 281; per region in step0_v0.2.0.json |
+| MaleCNS brain part | 144,414 kept, 20,708 dropped (of 165,122 Traced); ascending 1,841, sensory_ascending 534 kept |
+| MaleCNS brain edges | τ = 1: 21,706,010 (99,982,458 synapses); ≥ 5: 5,143,528. Synapses in brain 99,982,458, nerve cord 24,041,864, no location 251 |
+| MaleCNS region | 81 values; ties 76; unknown 0 |
+| Self-connections dropped | FAFB 0, MaleCNS 101 |
+| Central population | FAFB 45,203; MaleCNS 45,642 (is_optic False, known region) |
+| Transmitter correction | FAFB: 77,169 rows from known_nt, of which 18,513 change; 5,177 of 5,177 Kenyon cells acetylcholine; dopamine 5,909 → 638. MaleCNS (brain part): 4,064 rows kc_override, 4,064 change; dopamine 4,443 → 385 |
+
+Every FAFB reference number of the Shared Data Corrections matches exactly. Kenyon-cell types printed and checked
+(`reports/step0_v0.2.0.json`, `kenyon_cell_types`): only Kenyon cells. All 761 MaleCNS neurons with an unspecified brain
+region are back in the brain part (correction 4). MaleCNS edgeroi comes from the bulk synapse-partner file
+(`primary_post`, one row per primary neuropil), not from neuPrint `fetch_adjacencies`; if another repository's brain
+edge counts differ, this is the first place to look.
+
+The pre-correction Step 0 table (139,262 FAFB neurons; MaleCNS cut by primary region) is in git history and in
+`reports/v0.1.1/`.
 
 ## Points reported to the group
 
-1. **FAFB ids.** The v3.2.0 annotation file has 139,248 rows, but 7 of its root ids are not 783 ids (later edits:
-   ORN_DM4, 2× L2, Mi9, 2× HBeyelet, one unlabelled optic neuron); they appear in no 783 edge. Conversely
-   14 ids of the 783 proofread set (139,255) appear in edges but not in the annotations. 139,248 − 7 + 14 = 139,255.
-   Here the 14 are added with unknown annotations (needed for referential integrity) and the 7 are kept,
-   giving 139,262 rows. The Step 0 note ("add the 7 missing ids") undercounts.
-2. **`sensory_ascending`** is a FAFB super_class (612 neurons; 537 in MaleCNS) missing from
-   `config.SUPER_CLASS_VALUES`. Provisionally mapped to `sensory` (flow = afferent).
-3. **MaleCNS-only super_class levels** (`vnc_intrinsic`, `vnc_efferent`, `cb_efferent`, `efferent_ascending`,
-   `efferent_descending`, `sensory_descending`, `ENS`, and all `*_tbc`) map to `unknown` until the group adds them.
-4. **MaleCNS edges ≥ 5**: 6,235,649 from the bulk traced-only weights at confidence ≥ 0.5, self-connections dropped.
-5. **MaleCNS region names `add_provisional_flags` rejects** (not added locally):
-   `CentralBrain-unspecified` (365 neurons) and `Optic-unspecified(L)` / `Optic-unspecified(R)` (359 + 37) are brain regions missing from `neuropils_provisional.csv`. Group decision: add both as
-   brain neuropils (`is_optic` True / False, `region_group = unknown`); until the shared table has them they count as unknown. The other 34 rejected names are nerve-cord neuropils
-   and nerves, passed as `nerve_cord`.
+Resolved by eda_shared v0.2.0: the FAFB id set (correction 3), `sensory_ascending` and the MaleCNS-only superclass
+levels (correction 2), and `CentralBrain-unspecified` / `Optic-unspecified` (correction 6). Open: none.
 
 ## Source column mapping
 
@@ -103,9 +120,9 @@ malecns_edgeroi_v1.0_traced_min1_conf0.5.parquet
 |---|---|---|
 | neuron_id | root_id | bodyId |
 | cell_type / cell_class / cell_sub_class | cell_type / cell_class / cell_sub_class | type / class / subclass |
-| super_class | super_class | superclass (mapped, see above) |
+| super_class / super_class_source | `map_super_class(super_class)` | `map_super_class(superclass)` |
 | side | side (`na` → unknown) | somaSide, else rootSide (L/R/M → left/right/center) |
-| region | computed from edgeroi | computed from neuPrint roiInfo (primary ROIs) |
+| region | `region_from_counts`, FlyWire per-neuron neuropil counts (all synapses) | brain part: `region_from_counts` over brain neuropils, neuPrint roiInfo `upstream + downstream` (primary ROIs) |
 | nt_type / nt_confidence | top_nt / top_nt_conf | predicted_nt / predicted_nt_confidence (`unclear` → unknown) |
 | n_pre / n_post | missing | neuPrint pre / post |
 | flywire_type / manc_type | missing | flywireType / mancType |
@@ -113,17 +130,17 @@ malecns_edgeroi_v1.0_traced_min1_conf0.5.parquet
 | dimorphism, status | dimorphism, status | dimorphism, status |
 | hemilineage | ito_lee_hemilineage | itoleeHl |
 | nt_known | known_nt | missing |
+| nt_type_corrected / nt_correction_source | `add_nt_type_corrected` (known_nt where single) | `add_nt_type_corrected` (Kenyon cells → acetylcholine) |
 | pre_id / post_id / syn_count | pre_root_id / post_root_id / syn_count | body_pre / body_post / weight |
 | neuropil (edgeroi) | neuropil (e.g. `AVLP_R`) | primary_post (e.g. `AVLP(R)`); null → `unknown` |
 
-**Region rule (D15, provisional).** The neuropil holding most of the neuron's synapses, inputs plus outputs,
-counted per connection, the Guide's unit (§1: each sender–receiver contact is one synapse).
-FAFB: edgeroi at τ = 1; MaleCNS: roiInfo `upstream + downstream` per primary ROI. Not `pre + post`, which counts
-output release sites; FAFB has no such count (its per-neuropil input and output totals are equal).
-Ties go to the alphabetically first neuropil. Region keeps the source spelling, side marker included;
-`eda_shared.canonical_neuropil` maps both spellings to FlyWire base names.
+**Region rule (Week 4 correction 6, shared).** The brain neuropil with most synapses, inputs plus outputs, over all
+partners: FAFB from FlyWire's per-neuron neuropil counts, MaleCNS from neuPrint roiInfo `upstream + downstream`;
+ties to the alphabetically first name; no candidate → `unknown`. Implemented by `eda_shared.corrections.region_from_counts`.
+The v0.1.1 rule (FAFB from edgeroi) is no longer used.
 
 ## EDA workstream B
 
 `notebooks/eda_B.ipynb` regenerates every figure in `figures/eda/B*` and every table in `reports/eda_B_tables/`
-from the cache, with no network calls. Summary: `reports/eda_B.md`. Numbers: `reports/eda_B_numbers.json`.
+from the cache, with no network calls; rerun on the corrected tables (v0.1.1 outputs kept in `figures/eda/v0.1.1/`
+and `reports/v0.1.1/`). Summary: `reports/eda_B.md`. Numbers: `reports/eda_B_numbers.json`.

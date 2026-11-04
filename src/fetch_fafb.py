@@ -2,8 +2,13 @@
 
 Sources (D6), all public, no token needed:
   neurons  flywire_annotations v3.2.0, Supplemental_file1_neuron_annotations.tsv
+           neuron set: proofread_root_ids_783.npy (Zenodo 10676866), Week 4 correction 3
+           region: per_neuron_neuropil_count_{pre,post}_783.feather (same record), correction 6
   edges    Codex per-neuropil connection table, Buhmann synapses, no threshold
            (gs://flywire-data/codex/data/fafb/783/connections_buhmann_no_threshold.csv.gz)
+
+Week 4 corrections (eda_shared v0.2.0) are applied in fetch_neurons, in the
+order the eda_shared README gives.
 
 Raw downloads live in data/raw/fafb/ (gitignored); the cache in data/cache/.
 """
@@ -13,11 +18,14 @@ import logging
 import urllib.request
 
 import duckdb
+import numpy as np
 import pandas as pd
 
 import config
+from eda_shared.corrections import (add_nt_type_corrected, align_to_proofread,
+                                    fafb_neuropil_counts, map_super_class, region_from_counts)
 from src.cache import cached, root
-from src.schema import log_counts, recode, to_schema, top_region
+from src.schema import log_counts, recode, to_schema
 from src.validate import validate_edgeroi, validate_edges, validate_neurons
 
 log = logging.getLogger(__name__)
@@ -35,16 +43,15 @@ CODEX_URL = "https://storage.googleapis.com/flywire-data/codex/data/fafb/{releas
 CONN_NAME = {"buhmann": "connections_buhmann_no_threshold.csv.gz",
              "princeton": "connections_princeton_no_threshold.csv.gz"}[SYN_SOURCE]
 CONN_FILE = RAW_DIR / f"codex_{CONN_NAME}"
+ZENODO_URL = "https://zenodo.org/api/records/10676866/files/{name}/content"
+PROOFREAD_FILE = RAW_DIR / f"proofread_root_ids_{RELEASE}.npy"
+COUNT_FILES = {k: RAW_DIR / f"per_neuron_neuropil_count_{k}_{RELEASE}.feather" for k in ("pre", "post")}
 
 # D3: FAFB side values -> agreed vocabulary
 SIDE_MAP = {"left": "left", "right": "right", "center": "center", "na": "unknown"}
 # D4: FAFB top_nt is already spelled out
 NT_MAP = {v: v for v in config.NT_VALUES}
-# super_class: FAFB values are the reference list. sensory_ascending is not in
-# config.SUPER_CLASS_VALUES; mapped to sensory (flow = afferent) PROVISIONALLY,
-# reported to the group.
-SUPER_CLASS_MAP = {v: v for v in config.SUPER_CLASS_VALUES}
-SUPER_CLASS_MAP["sensory_ascending"] = "sensory"
+# super_class: eda_shared.corrections.map_super_class (correction 2)
 
 
 def _download(url: str, path) -> None:
@@ -60,6 +67,8 @@ def _download(url: str, path) -> None:
 def _raw_files() -> None:
     _download(ANN_URL, ANN_FILE)
     _download(CODEX_URL.format(release=RELEASE, name=CONN_NAME), CONN_FILE)
+    for path in (PROOFREAD_FILE, *COUNT_FILES.values()):
+        _download(ZENODO_URL.format(name=path.name), path)
 
 
 def _con() -> duckdb.DuckDBPyConnection:
@@ -100,31 +109,12 @@ def fetch_edges() -> pd.DataFrame:
     return to_schema(df, config.EDGE_SCHEMA)
 
 
-def _regions() -> pd.Series:
-    con = _con()
-    per = con.sql(f"""SELECT neuron_id, neuropil, SUM(syn) AS syn FROM (
-                          SELECT pre_id AS neuron_id, neuropil, syn_count AS syn FROM ({_roi_sql()})
-                          UNION ALL
-                          SELECT post_id, neuropil, syn_count FROM ({_roi_sql()}))
-                      GROUP BY 1, 2""").df()
-    return top_region(per)
-
-
 def fetch_neurons() -> pd.DataFrame:
+    """Week 4 order: map_super_class -> align_to_proofread -> region_from_counts
+    -> add_nt_type_corrected."""
     _raw_files()
     a = pd.read_csv(ANN_FILE, sep="\t", low_memory=False, dtype={"root_id": "int64"})
-
-    # Ids in the 783 edge table but not in the annotation file get unknown
-    # annotations (Step 0). Expected 7; found 14 (and 7 annotation ids that are
-    # not 783 ids). Reported to the group.
-    con = _con()
-    edge_ids = con.sql(f"""SELECT DISTINCT id FROM (
-                               SELECT pre_root_id AS id FROM read_csv_auto('{CONN_FILE}')
-                               UNION SELECT post_root_id FROM read_csv_auto('{CONN_FILE}'))""").df()["id"]
-    extra = pd.Index(edge_ids).difference(pd.Index(a["root_id"]))
-    log.info("fafb neurons: %d edge ids missing from annotations, added as unknown", len(extra))
-    a = pd.concat([a, pd.DataFrame({"root_id": extra.astype("int64")})], ignore_index=True)
-
+    sc = map_super_class(a["super_class"], DATASET)                             # correction 2
     df = pd.DataFrame({
         "neuron_id":      a["root_id"].astype("int64"),
         "dataset":        DATASET,
@@ -132,8 +122,9 @@ def fetch_neurons() -> pd.DataFrame:
         "cell_type":      a["cell_type"],
         "cell_class":     a["cell_class"],
         "cell_sub_class": a["cell_sub_class"],
-        "super_class":    recode(a["super_class"], SUPER_CLASS_MAP, "super_class"),
+        "super_class":    sc["super_class"].array,
         "side":           recode(a["side"], SIDE_MAP, "side"),
+        "region":         "unknown",                   # placeholder, set below (correction 6)
         "nt_type":        recode(a["top_nt"], NT_MAP, "nt_type"),
         "nt_confidence":  a["top_nt_conf"],
         "n_pre":          pd.NA,                       # not provided by FAFB (D1)
@@ -145,12 +136,33 @@ def fetch_neurons() -> pd.DataFrame:
         "status":         a["status"],
         "hemilineage":    a["ito_lee_hemilineage"],
         "nt_known":       a["known_nt"],
+        "super_class_source": sc["super_class_source"].array,
     })
     df.loc[df["nt_type"] == "unknown", "nt_confidence"] = pd.NA
-    df["region"] = df["neuron_id"].map(_regions()).fillna("unknown")
-    log_counts("fafb super_class (source)", a["super_class"])
+    base = {c: v for c, v in config.NEURON_SCHEMA.items() if c in df.columns}
+    df = to_schema(df, base)                         # typed, so the added rows get unknown / NA
+
+    df, rep = align_to_proofread(df, np.load(PROOFREAD_FILE))                   # correction 3
+    log.info("fafb neuron set: %s", rep)
+
+    pre, post = (pd.read_feather(COUNT_FILES[k]) for k in ("pre", "post"))
+    reg = region_from_counts(df["neuron_id"], fafb_neuropil_counts(pre, post))  # correction 6
+    del pre, post
+    reg = reg.set_index("neuron_id")
+    df["region"] = df["neuron_id"].map(reg["region"]).astype("string")
+    log.info("fafb region: %d ties, %d unknown", int(reg["tied"].sum()),
+             int((reg["region"] == "unknown").sum()))
+
+    df = add_nt_type_corrected(df)                                              # correction 1
+    log_counts("fafb super_class", df["super_class"])
     log_counts("fafb side", df["side"])
     return to_schema(df, config.NEURON_SCHEMA)
+
+
+def region_report(neurons: pd.DataFrame) -> pd.DataFrame:
+    """region, region_count, tied per neuron (Step 0), recomputed from the count files."""
+    pre, post = (pd.read_feather(COUNT_FILES[k]) for k in ("pre", "post"))
+    return region_from_counts(neurons["neuron_id"], fafb_neuropil_counts(pre, post))
 
 
 def load(force_refresh: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:

@@ -1,0 +1,213 @@
+{
+  "fafb": {
+    "central": 45203,
+    "central_super_class": {
+      "central": 32379,
+      "sensory": 5769,
+      "visual_projection": 3154,
+      "ascending": 1739,
+      "descending": 1294,
+      "sensory_ascending": 601,
+      "motor": 110,
+      "endocrine": 76,
+      "visual_centrifugal": 59,
+      "optic": 18,
+      "unknown": 4
+    },
+    "region_unknown_excluded": 281,
+    "labels_central": {
+      "cell_type": {
+        "labelled": 44310,
+        "labelled_pct": 98.0,
+        "values": 8365,
+        "values_ge5": 1902,
+        "median_size": 2.0
+      },
+      "cell_class": {
+        "labelled": 18775,
+        "labelled_pct": 41.5,
+        "values": 29,
+        "values_ge5": 25,
+        "median_size": 96.0
+      },
+      "cell_sub_class": {
+        "labelled": 13258,
+        "labelled_pct": 29.3,
+        "values": 102,
+        "values_ge5": 77,
+        "median_size": 13.5
+      },
+      "hemilineage": {
+        "labelled": 35547,
+        "labelled_pct": 78.6,
+        "values": 214,
+        "values_ge5": 202,
+        "median_size": 122.5
+      }
+    },
+    "null_profiles_central": {
+      "tau1": {
+        "no_input": 133,
+        "no_output": 216,
+        "neither": 31,
+        "of": 45203
+      },
+      "tau5": {
+        "no_input": 3371,
+        "no_output": 2510,
+        "neither": 1124,
+        "of": 45203
+      },
+      "tau10": {
+        "no_input": 8736,
+        "no_output": 6498,
+        "neither": 4327,
+        "of": 45203
+      },
+      "tau31": {
+        "no_input": 28131,
+        "no_output": 25614,
+        "neither": 20808,
+        "of": 45203
+      },
+      "frac0.009": {
+        "no_input": 149,
+        "no_output": 1805,
+        "neither": 68,
+        "of": 45203
+      }
+    },
+    "type_sizes": {
+      "optic": {
+        "in_types_ge100": 86054,
+        "of": 93771,
+        "pct": 91.8
+      },
+      "central": {
+        "in_types_ge100": 9059,
+        "of": 45203,
+        "pct": 20.0
+      }
+    },
+    "ties": {
+      "tied": 232,
+      "tied_across_optic_line": 11
+    },
+    "central_tau1": {
+      "edges": 5886895,
+      "synapses": 24883726,
+      "syn_per_edge": 4.227,
+      "edges_per_neuron": 130.23,
+      "median_in_degree": 89.0
+    }
+  },
+  "malecns": {
+    "central": 45642,
+    "central_super_class": {
+      "central": 32160,
+      "sensory": 4804,
+      "visual_projection": 4658,
+      "ascending": 1841,
+      "descending": 1308,
+      "sensory_ascending": 534,
+      "motor": 107,
+      "unknown": 81,
+      "endocrine": 71,
+      "visual_centrifugal": 61,
+      "efferent": 16,
+      "optic": 1
+    },
+    "region_unknown_excluded": 0,
+    "labels_central": {
+      "cell_type": {
+        "labelled": 44561,
+        "labelled_pct": 97.6,
+        "values": 8134,
+        "values_ge5": 2099,
+        "median_size": 2.0
+      },
+      "cell_class": {
+        "labelled": 13934,
+        "labelled_pct": 30.5,
+        "values": 18,
+        "values_ge5": 17,
+        "median_size": 231.5
+      },
+      "cell_sub_class": {
+        "labelled": 4573,
+        "labelled_pct": 10.0,
+        "values": 37,
+        "values_ge5": 30,
+        "median_size": 60.0
+      },
+      "hemilineage": {
+        "labelled": 36183,
+        "labelled_pct": 79.3,
+        "values": 202,
+        "values_ge5": 195,
+        "median_size": 133.0
+      }
+    },
+    "null_profiles_central": {
+      "tau1": {
+        "no_input": 108,
+        "no_output": 118,
+        "neither": 72,
+        "of": 45642
+      },
+      "tau5": {
+        "no_input": 1643,
+        "no_output": 605,
+        "neither": 331,
+        "of": 45642
+      },
+      "tau10": {
+        "no_input": 4038,
+        "no_output": 1587,
+        "neither": 901,
+        "of": 45642
+      },
+      "tau31": {
+        "no_input": 16882,
+        "no_output": 11770,
+        "neither": 7827,
+        "of": 45642
+      },
+      "frac0.009": {
+        "no_input": 156,
+        "no_output": 1648,
+        "neither": 91,
+        "of": 45642
+      }
+    },
+    "type_sizes": {
+      "optic": {
+        "in_types_ge100": 91173,
+        "of": 98772,
+        "pct": 92.3
+      },
+      "central": {
+        "in_types_ge100": 9147,
+        "of": 45642,
+        "pct": 20.0
+      }
+    },
+    "ties": {
+      "tied": 76,
+      "tied_across_optic_line": 8
+    },
+    "central_tau1": {
+      "edges": 9034834,
+      "synapses": 48689799,
+      "syn_per_edge": 5.389,
+      "edges_per_neuron": 197.95,
+      "median_in_degree": 151.0
+    }
+  },
+  "ratios_malecns_over_fafb": {
+    "syn_per_edge": 1.275,
+    "edges_per_neuron": 1.52
+  },
+  "B6_median_log2": 0.5849625007211562,
+  "B6_ratio": 1.5
+}

@@ -6,6 +6,10 @@ Sources (D6): Traced neurons only, synapse confidence >= 0.5.
   edges    bulk connectome-weights-...-minconf-0.5-traced-only.feather
   edgeroi  bulk syn-partners-...-minconf-0.5-traced-only.feather, per primary_post
 
+Week 4 corrections (eda_shared v0.2.0): super_class and nt_type_corrected in
+fetch_neurons; the brain part (corrections 4-6) in brain_part / load_brain,
+which is the MaleCNS dataset of every analysis.
+
 Raw downloads live in data/raw/malecns/ (gitignored); the cache in data/cache/.
 """
 from __future__ import annotations
@@ -21,7 +25,9 @@ import pandas as pd
 import pyarrow as pa
 
 import config
-from src.cache import cached, root
+from eda_shared.corrections import (add_nt_type_corrected, malecns_brain_part,
+                                    malecns_neuropil_counts, map_super_class)
+from src.cache import cached, resolve, root
 from src.schema import log_counts, recode, to_schema, top_region
 from src.validate import validate_edgeroi, validate_edges, validate_neurons
 
@@ -44,25 +50,7 @@ F_ROIINFO = f"neuprint_traced_roiinfo_{RELEASE}.parquet"            # our own ex
 SIDE_MAP = {"L": "left", "R": "right", "M": "center", "unknown": "unknown"}
 # D4: predictedNt; "unclear" -> unknown
 NT_MAP = {**{v: v for v in config.NT_VALUES}, "unclear": "unknown"}
-# super_class: MaleCNS values mapped onto FAFB's. PROVISIONAL, reported to the
-# group: MaleCNS-only levels are not yet in config.SUPER_CLASS_VALUES, so they
-# map to unknown until the group adds them ("after EDA" in config.py).
-SUPER_CLASS_MAP = {
-    "ol_intrinsic": "optic", "cb_intrinsic": "central",
-    "visual_projection": "visual_projection", "visual_centrifugal": "visual_centrifugal",
-    "cb_sensory": "sensory", "ol_sensory": "sensory", "vnc_sensory": "sensory",
-    "sensory_ascending": "sensory",
-    "ascending_neuron": "ascending", "descending_neuron": "descending",
-    "cb_motor": "motor", "vnc_motor": "motor",
-    "cb_endocrine": "endocrine", "vnc_endocrine": "endocrine",
-    # MaleCNS-only levels
-    "vnc_intrinsic": "unknown", "vnc_efferent": "unknown", "cb_efferent": "unknown",
-    "efferent_ascending": "unknown", "efferent_descending": "unknown",
-    "sensory_descending": "unknown", "ENS": "unknown",
-    # "_tbc" (to be confirmed) levels
-    "vnc_tbc": "unknown", "vnc_sensory_tbc": "unknown", "cb_sensory_tbc": "unknown",
-    "visual_projection_tbc": "unknown", "sensory_ascending_tbc": "unknown",
-}
+# super_class: eda_shared.corrections.map_super_class (correction 2)
 
 
 def _download(name: str) -> None:
@@ -169,6 +157,7 @@ def fetch_neurons() -> pd.DataFrame:
     a = a.merge(nt, how="left", left_on="bodyId", right_on="body")
 
     side_src = a["somaSide"].where(a["somaSide"].notna(), a["rootSide"])
+    sc = map_super_class(a["superclass"], DATASET)                              # correction 2
     df = pd.DataFrame({
         "neuron_id":      a["bodyId"].astype("int64"),
         "dataset":        DATASET,
@@ -176,7 +165,7 @@ def fetch_neurons() -> pd.DataFrame:
         "cell_type":      a["type"],
         "cell_class":     a["class"],
         "cell_sub_class": a["subclass"],
-        "super_class":    recode(a["superclass"], SUPER_CLASS_MAP, "super_class"),
+        "super_class":    sc["super_class"].array,
         "side":           recode(side_src, SIDE_MAP, "side"),
         "nt_type":        recode(a["predicted_nt"], NT_MAP, "nt_type"),
         "nt_confidence":  a["predicted_nt_confidence"],
@@ -187,6 +176,7 @@ def fetch_neurons() -> pd.DataFrame:
         "status":         a["status"],
         "hemilineage":    a["itoleeHl"],
         "nt_known":       pd.NA,                       # FAFB-only column
+        "super_class_source": sc["super_class_source"].array,
     })
     df.loc[df["nt_type"] == "unknown", "nt_confidence"] = pd.NA
 
@@ -194,11 +184,13 @@ def fetch_neurons() -> pd.DataFrame:
     counts = roi.drop_duplicates("bodyId").set_index("bodyId")[["pre", "post"]]
     df["n_pre"] = df["neuron_id"].map(counts["pre"])
     df["n_post"] = df["neuron_id"].map(counts["post"])
-    # D15 for MaleCNS: connections per ROI (upstream + downstream), the unit FAFB's
-    # edgeroi counts (Guide §1: each sender-receiver contact is one synapse).
+    # CNS-wide region, as fetched (most upstream + downstream connections over all
+    # primary ROIs, nerve cord included). Input to malecns_brain_part only, which
+    # replaces it with the shared rule over brain neuropils (correction 6).
     per = roi.dropna(subset=["roi"]).assign(syn=lambda d: d["upstream"] + d["downstream"])
     per = per[per["syn"] > 0].rename(columns={"bodyId": "neuron_id", "roi": "neuropil"})
     df["region"] = df["neuron_id"].map(top_region(per)).fillna("unknown")
+    df = add_nt_type_corrected(df)                                              # correction 1
 
     log_counts("malecns superclass (source)", a["superclass"])
     log_counts("malecns side", df["side"])
@@ -224,3 +216,55 @@ def load_without_edgeroi(force_refresh: bool = False) -> tuple[pd.DataFrame, pd.
     edges = cached(config.cache_path(DATASET, "edges", RELEASE, SOURCE, min_syn=m, conf=CONF),
                    fetch_edges, validate_edges, force_refresh)
     return neurons, edges
+
+
+# ------------------------------------------------------------- the brain part
+
+BRAIN_REPORT = "malecns_brain_part_report_{release}.json"
+
+
+def roi_counts() -> pd.DataFrame:
+    """neuPrint per-ROI upstream + downstream, primary ROIs only (the extract
+    keeps primary ROIs; neurons with none have roi = None -> <unspecified>)."""
+    return malecns_neuropil_counts(fetch_roiinfo())
+
+
+def brain_part(neurons: pd.DataFrame, edgeroi: pd.DataFrame):
+    """corrections.malecns_brain_part on the cached tables (corrections 4 and 6).
+    neuropil is passed as a categorical to keep the 29M-row call under ~5 GB."""
+    er = edgeroi.assign(neuropil=edgeroi["neuropil"].astype("category"))
+    n_b, e_b, er_b, report = malecns_brain_part(neurons, er, roi_counts())
+    return (to_schema(n_b, config.NEURON_SCHEMA), to_schema(e_b, config.EDGE_SCHEMA),
+            to_schema(er_b, config.EDGEROI_SCHEMA), report)
+
+
+def load_brain(force_refresh: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """neurons, edges, edgeroi of the MaleCNS brain part: the MaleCNS tables
+    for basic_features, relative_weight and every threshold. Built once from
+    the CNS-wide cache; the Step 0 report goes to data/cache as JSON."""
+    m = config.FETCH_MIN_SYN
+    paths = {t: resolve(config.cache_path(DATASET, t, RELEASE, SOURCE,
+                                          min_syn=None if t == "neurons_brain" else m,
+                                          conf=None if t == "neurons_brain" else CONF))
+             for t in ("neurons_brain", "edges_brain", "edgeroi_brain")}
+    if force_refresh or not all(p.exists() for p in paths.values()):
+        neurons = cached(config.cache_path(DATASET, "neurons", RELEASE, SOURCE),
+                         fetch_neurons, validate_neurons)
+        edgeroi = cached(config.cache_path(DATASET, "edgeroi", RELEASE, SOURCE, min_syn=m, conf=CONF),
+                         fetch_edgeroi, validate_edgeroi)
+        tables = brain_part(neurons, edgeroi)
+        del edgeroi
+        n_b, e_b, er_b, report = tables
+        validate_neurons(n_b); validate_edges(e_b); validate_edgeroi(er_b)
+        for (t, p), df in zip(paths.items(), (n_b, e_b, er_b)):
+            df.to_parquet(p, index=False)
+        (paths["neurons_brain"].parent / BRAIN_REPORT.format(release=RELEASE)).write_text(
+            json.dumps(report, indent=2))
+        log.info("malecns brain part: %s", report)
+        return n_b, e_b, er_b
+    return tuple(pd.read_parquet(p) for p in paths.values())
+
+
+def brain_report() -> dict:
+    path = resolve(config.CACHE_DIR) / BRAIN_REPORT.format(release=RELEASE)
+    return json.loads(path.read_text())

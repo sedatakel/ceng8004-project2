@@ -16,8 +16,6 @@ The completed worksheet is in `submission/`.
 - **B5/B6 threshold.** τ = 10 is applied to neuron edges before summing to type level, following the plan's default. τ = 1 is reported alongside.
 - **"Differ by > 30%".** Defined as larger / smaller > 1.3.
 - **B2 degrees and isolated neurons.** Degrees count partners inside the population and include zeros. "Isolated" means no edge left inside the population.
-- **B7 per-neuropil columns.** Use all cached edgeroi rows (τ = 1), the same basis as `total_in_syn`. 623 neurons with no synapses are dropped (log undefined). Spearman ρ is added next to the specified Pearson r.
-- **MaleCNS brain part.**
-  - Excludes 338 neurons with no region.
-  - Region rule (D15): the neuropil with most synapses counted per connection, as in FAFB's edgeroi; for MaleCNS roiInfo `upstream + downstream` (group decision; `pre + post` would count output release sites, which FAFB does not).
-  - Excludes, for now, 761 neurons whose region `eda_shared` rejects (`CentralBrain-unspecified` 365, `Optic-unspecified` 359 + 37). The group agreed to add both as brain neuropils (`region_group = unknown`); until the shared table has them, they stay out and these numbers will move slightly.
+- **B7 per-neuropil columns.** Use all cached edgeroi rows (τ = 1), the same basis as `total_in_syn`. Spearman ρ is added next to the specified Pearson r.
+- **MaleCNS brain part (v0.2.0).** Since Week 4 the brain part is `eda_shared.corrections.malecns_brain_part`: neurons with at least one connection in a brain neuropil, edges summed over brain neuropils only, region by the shared rule over brain neuropils. The 761 `CentralBrain-unspecified` / `Optic-unspecified` neurons are back in, and so are the ascending neurons. The v0.1.1 rule (whole neurons kept or dropped by primary region) is described in `reports/v0.1.1/eda_B_notes.md`.
+- **B7.** 31 central neurons with no synapses are dropped (log undefined; 45,203 → 45,172).

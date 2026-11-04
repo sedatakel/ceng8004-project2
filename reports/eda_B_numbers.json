@@ -1,28 +1,28 @@
 {
  "step0": {
   "neurons": {
-   "fafb": 139262,
-   "malecns": 165122
+   "fafb": 139255,
+   "malecns": 144414
   },
   "edges_tau1": {
    "fafb": 15091983,
-   "malecns": 25563096
+   "malecns": 21706010
   },
   "edges_ge5": {
    "fafb": 2700513,
-   "malecns": 6235649
+   "malecns": 5143528
   }
  },
  "eda_population_sizes": {
   "fafb": {
-   "all": 139262,
-   "central": 44494,
-   "optic": 94768
+   "all": 139255,
+   "central": 45203,
+   "optic": 93771
   },
   "malecns": {
-   "all": 141996,
-   "central": 43623,
-   "optic": 98373
+   "all": 144414,
+   "central": 45642,
+   "optic": 98772
   }
  },
  "B1_counts": {
@@ -36,13 +36,13 @@
    "edgeroi_synapses": 54492922.0
   },
   "malecns": {
-   "edges": 21265290.0,
-   "synapses": 97306032.0,
+   "edges": 21706010.0,
+   "synapses": 99982458.0,
    "self_connections_in_table": 0.0,
    "self_connections_dropped_logged": 101.0,
-   "edgeroi_rows": 24194908.0,
-   "edgeroi_rows_per_edge": 1.1377652503210631,
-   "edgeroi_synapses": 97306032.0
+   "edgeroi_rows": 24804589.0,
+   "edgeroi_rows_per_edge": 1.1427521225688184,
+   "edgeroi_synapses": 99982458.0
   }
  },
  "B1_share_ge": {
@@ -52,19 +52,19 @@
    "31": 0.01095628056299825
   },
   "fafb_central": {
-   "5": 0.1940004810262732,
-   "10": 0.09104968002320943,
-   "31": 0.01820127264111545
+   "5": 0.1945397361427374,
+   "10": 0.09122958707434055,
+   "31": 0.018267015124271792
   },
   "malecns_all": {
-   "5": 0.2362787904608872,
-   "10": 0.10008389257799917,
-   "31": 0.017650123746255048
+   "5": 0.23696331108296734,
+   "10": 0.10089468308546803,
+   "31": 0.018034452209318985
   },
   "malecns_central": {
-   "5": 0.24090600258435887,
-   "10": 0.11856928080003486,
-   "31": 0.02833942171242842
+   "5": 0.24230948792196957,
+   "10": 0.11968598426932914,
+   "31": 0.028789018149088297
   }
  },
  "B2": [
@@ -75,8 +75,8 @@
    "edges": 15091983,
    "edges_pct": 100.0,
    "synapses_pct": 100.0,
-   "neurons_isolated": 623,
-   "isolated_pct": 0.447,
+   "neurons_isolated": 616,
+   "isolated_pct": 0.442,
    "median_in_degree": 69.0,
    "median_out_degree": 79.0,
    "p99_out_degree": 598.0
@@ -88,8 +88,8 @@
    "edges": 2700513,
    "edges_pct": 17.894,
    "synapses_pct": 62.675,
-   "neurons_isolated": 5081,
-   "isolated_pct": 3.649,
+   "neurons_isolated": 5074,
+   "isolated_pct": 3.644,
    "median_in_degree": 9.0,
    "median_out_degree": 11.0,
    "p99_out_degree": 134.0
@@ -101,8 +101,8 @@
    "edges": 1066822,
    "edges_pct": 7.069,
    "synapses_pct": 43.427,
-   "neurons_isolated": 14817,
-   "isolated_pct": 10.64,
+   "neurons_isolated": 14810,
+   "isolated_pct": 10.635,
    "median_in_degree": 3.0,
    "median_out_degree": 3.0,
    "p99_out_degree": 67.0
@@ -114,8 +114,8 @@
    "edges": 165352,
    "edges_pct": 1.096,
    "synapses_pct": 17.577,
-   "neurons_isolated": 83554,
-   "isolated_pct": 59.998,
+   "neurons_isolated": 83547,
+   "isolated_pct": 59.996,
    "median_in_degree": 0.0,
    "median_out_degree": 0.0,
    "p99_out_degree": 18.0
@@ -127,8 +127,8 @@
    "edges": 3381922,
    "edges_pct": 22.409,
    "synapses_pct": 49.636,
-   "neurons_isolated": 742,
-   "isolated_pct": 0.533,
+   "neurons_isolated": 735,
+   "isolated_pct": 0.528,
    "median_in_degree": 25.0,
    "median_out_degree": 13.0,
    "p99_out_degree": 177.0
@@ -140,8 +140,8 @@
    "edges": 957281,
    "edges_pct": 6.343,
    "synapses_pct": 23.874,
-   "neurons_isolated": 1853,
-   "isolated_pct": 1.331,
+   "neurons_isolated": 1846,
+   "isolated_pct": 1.326,
    "median_in_degree": 7.0,
    "median_out_degree": 2.0,
    "p99_out_degree": 54.0
@@ -150,50 +150,50 @@
    "dataset": "fafb",
    "population": "central",
    "criterion": ">= 1 syn",
-   "edges": 5725259,
+   "edges": 5886895,
    "edges_pct": 100.0,
    "synapses_pct": 100.0,
-   "neurons_isolated": 625,
-   "isolated_pct": 1.405,
+   "neurons_isolated": 32,
+   "isolated_pct": 0.071,
    "median_in_degree": 89.0,
-   "median_out_degree": 97.0,
-   "p99_out_degree": 648.07
+   "median_out_degree": 98.0,
+   "p99_out_degree": 652.98
   },
   {
    "dataset": "fafb",
    "population": "central",
    "criterion": ">= 5 syn",
-   "edges": 1110703,
-   "edges_pct": 19.4,
-   "synapses_pct": 69.545,
-   "neurons_isolated": 1719,
-   "isolated_pct": 3.863,
-   "median_in_degree": 10.0,
-   "median_out_degree": 13.0,
-   "p99_out_degree": 177.0
+   "edges": 1145235,
+   "edges_pct": 19.454,
+   "synapses_pct": 69.597,
+   "neurons_isolated": 1128,
+   "isolated_pct": 2.495,
+   "median_in_degree": 9.0,
+   "median_out_degree": 14.0,
+   "p99_out_degree": 179.0
   },
   {
    "dataset": "fafb",
    "population": "central",
    "criterion": ">= 10 syn",
-   "edges": 521283,
-   "edges_pct": 9.105,
-   "synapses_pct": 53.736,
-   "neurons_isolated": 4916,
-   "isolated_pct": 11.049,
+   "edges": 537059,
+   "edges_pct": 9.123,
+   "synapses_pct": 53.763,
+   "neurons_isolated": 4369,
+   "isolated_pct": 9.665,
    "median_in_degree": 4.0,
    "median_out_degree": 5.0,
-   "p99_out_degree": 100.0
+   "p99_out_degree": 100.98
   },
   {
    "dataset": "fafb",
    "population": "central",
    "criterion": ">= 31 syn",
-   "edges": 104207,
-   "edges_pct": 1.82,
-   "synapses_pct": 25.843,
-   "neurons_isolated": 21147,
-   "isolated_pct": 47.528,
+   "edges": 107536,
+   "edges_pct": 1.827,
+   "synapses_pct": 25.889,
+   "neurons_isolated": 21041,
+   "isolated_pct": 46.548,
    "median_in_degree": 0.0,
    "median_out_degree": 0.0,
    "p99_out_degree": 27.0
@@ -202,11 +202,11 @@
    "dataset": "fafb",
    "population": "central",
    "criterion": ">= 0.9% of input",
-   "edges": 1000229,
-   "edges_pct": 17.47,
-   "synapses_pct": 48.278,
-   "neurons_isolated": 663,
-   "isolated_pct": 1.49,
+   "edges": 1019641,
+   "edges_pct": 17.321,
+   "synapses_pct": 48.103,
+   "neurons_isolated": 70,
+   "isolated_pct": 0.155,
    "median_in_degree": 23.0,
    "median_out_degree": 12.0,
    "p99_out_degree": 179.0
@@ -215,50 +215,50 @@
    "dataset": "fafb",
    "population": "central",
    "criterion": ">= 2.6% of input",
-   "edges": 285223,
-   "edges_pct": 4.982,
-   "synapses_pct": 22.366,
-   "neurons_isolated": 1457,
-   "isolated_pct": 3.275,
+   "edges": 290164,
+   "edges_pct": 4.929,
+   "synapses_pct": 22.344,
+   "neurons_isolated": 1229,
+   "isolated_pct": 2.719,
    "median_in_degree": 6.0,
    "median_out_degree": 1.0,
-   "p99_out_degree": 79.0
+   "p99_out_degree": 78.0
   },
   {
    "dataset": "fafb",
    "population": "optic",
    "criterion": ">= 1 syn",
-   "edges": 8586905,
+   "edges": 8212626,
    "edges_pct": 100.0,
    "synapses_pct": 100.0,
-   "neurons_isolated": 0,
-   "isolated_pct": 0.0,
-   "median_in_degree": 59.0,
-   "median_out_degree": 65.0,
-   "p99_out_degree": 527.0
+   "neurons_isolated": 304,
+   "isolated_pct": 0.324,
+   "median_in_degree": 58.0,
+   "median_out_degree": 62.0,
+   "p99_out_degree": 518.3
   },
   {
    "dataset": "fafb",
    "population": "optic",
    "criterion": ">= 5 syn",
-   "edges": 1447562,
-   "edges_pct": 16.858,
-   "synapses_pct": 56.43,
-   "neurons_isolated": 3383,
-   "isolated_pct": 3.57,
-   "median_in_degree": 9.0,
-   "median_out_degree": 10.0,
-   "p99_out_degree": 86.0
+   "edges": 1398802,
+   "edges_pct": 17.032,
+   "synapses_pct": 56.73,
+   "neurons_isolated": 3686,
+   "isolated_pct": 3.931,
+   "median_in_degree": 8.0,
+   "median_out_degree": 9.0,
+   "p99_out_degree": 85.0
   },
   {
    "dataset": "fafb",
    "population": "optic",
    "criterion": ">= 10 syn",
-   "edges": 487974,
-   "edges_pct": 5.683,
-   "synapses_pct": 34.071,
-   "neurons_isolated": 10185,
-   "isolated_pct": 10.747,
+   "edges": 472343,
+   "edges_pct": 5.751,
+   "synapses_pct": 34.307,
+   "neurons_isolated": 10478,
+   "isolated_pct": 11.174,
    "median_in_degree": 2.0,
    "median_out_degree": 2.0,
    "p99_out_degree": 39.0
@@ -267,11 +267,11 @@
    "dataset": "fafb",
    "population": "optic",
    "criterion": ">= 31 syn",
-   "edges": 50753,
-   "edges_pct": 0.591,
-   "synapses_pct": 9.947,
-   "neurons_isolated": 63660,
-   "isolated_pct": 67.175,
+   "edges": 49604,
+   "edges_pct": 0.604,
+   "synapses_pct": 10.084,
+   "neurons_isolated": 63135,
+   "isolated_pct": 67.329,
    "median_in_degree": 0.0,
    "median_out_degree": 0.0,
    "p99_out_degree": 6.0
@@ -280,11 +280,11 @@
    "dataset": "fafb",
    "population": "optic",
    "criterion": ">= 0.9% of input",
-   "edges": 2280495,
-   "edges_pct": 26.558,
-   "synapses_pct": 52.009,
-   "neurons_isolated": 83,
-   "isolated_pct": 0.088,
+   "edges": 2250284,
+   "edges_pct": 27.4,
+   "synapses_pct": 53.109,
+   "neurons_isolated": 387,
+   "isolated_pct": 0.413,
    "median_in_degree": 25.0,
    "median_out_degree": 13.0,
    "p99_out_degree": 166.0
@@ -293,11 +293,11 @@
    "dataset": "fafb",
    "population": "optic",
    "criterion": ">= 2.6% of input",
-   "edges": 652722,
-   "edges_pct": 7.601,
-   "synapses_pct": 26.052,
-   "neurons_isolated": 1338,
-   "isolated_pct": 1.412,
+   "edges": 649690,
+   "edges_pct": 7.911,
+   "synapses_pct": 26.85,
+   "neurons_isolated": 1341,
+   "isolated_pct": 1.43,
    "median_in_degree": 7.0,
    "median_out_degree": 2.0,
    "p99_out_degree": 45.0
@@ -306,63 +306,63 @@
    "dataset": "malecns",
    "population": "all",
    "criterion": ">= 1 syn",
-   "edges": 21265290,
+   "edges": 21706010,
    "edges_pct": 100.0,
    "synapses_pct": 100.0,
-   "neurons_isolated": 88,
-   "isolated_pct": 0.062,
-   "median_in_degree": 96.0,
+   "neurons_isolated": 182,
+   "isolated_pct": 0.126,
+   "median_in_degree": 95.0,
    "median_out_degree": 110.0,
-   "p99_out_degree": 747.0
+   "p99_out_degree": 750.0
   },
   {
    "dataset": "malecns",
    "population": "all",
    "criterion": ">= 5 syn",
-   "edges": 5024537,
-   "edges_pct": 23.628,
-   "synapses_pct": 70.335,
-   "neurons_isolated": 449,
-   "isolated_pct": 0.316,
+   "edges": 5143528,
+   "edges_pct": 23.696,
+   "synapses_pct": 70.57,
+   "neurons_isolated": 601,
+   "isolated_pct": 0.416,
    "median_in_degree": 18.0,
    "median_out_degree": 24.0,
-   "p99_out_degree": 200.0
+   "p99_out_degree": 202.0
   },
   {
    "dataset": "malecns",
    "population": "all",
    "criterion": ">= 10 syn",
-   "edges": 2128313,
-   "edges_pct": 10.008,
-   "synapses_pct": 51.109,
-   "neurons_isolated": 2083,
-   "isolated_pct": 1.467,
+   "edges": 2190021,
+   "edges_pct": 10.089,
+   "synapses_pct": 51.485,
+   "neurons_isolated": 2309,
+   "isolated_pct": 1.599,
    "median_in_degree": 6.0,
    "median_out_degree": 8.0,
-   "p99_out_degree": 104.0
+   "p99_out_degree": 105.0
   },
   {
    "dataset": "malecns",
    "population": "all",
    "criterion": ">= 31 syn",
-   "edges": 375335,
-   "edges_pct": 1.765,
-   "synapses_pct": 22.746,
-   "neurons_isolated": 49304,
-   "isolated_pct": 34.722,
+   "edges": 391456,
+   "edges_pct": 1.803,
+   "synapses_pct": 23.133,
+   "neurons_isolated": 50139,
+   "isolated_pct": 34.719,
    "median_in_degree": 0.0,
    "median_out_degree": 1.0,
-   "p99_out_degree": 31.0
+   "p99_out_degree": 32.0
   },
   {
    "dataset": "malecns",
    "population": "all",
    "criterion": ">= 0.9% of input",
-   "edges": 3636544,
-   "edges_pct": 17.101,
-   "synapses_pct": 44.126,
-   "neurons_isolated": 103,
-   "isolated_pct": 0.073,
+   "edges": 3683340,
+   "edges_pct": 16.969,
+   "synapses_pct": 43.7,
+   "neurons_isolated": 208,
+   "isolated_pct": 0.144,
    "median_in_degree": 27.0,
    "median_out_degree": 15.0,
    "p99_out_degree": 168.0
@@ -371,12 +371,12 @@
    "dataset": "malecns",
    "population": "all",
    "criterion": ">= 2.6% of input",
-   "edges": 927972,
-   "edges_pct": 4.364,
-   "synapses_pct": 19.021,
-   "neurons_isolated": 2942,
-   "isolated_pct": 2.072,
-   "median_in_degree": 7.0,
+   "edges": 943100,
+   "edges_pct": 4.345,
+   "synapses_pct": 18.654,
+   "neurons_isolated": 3065,
+   "isolated_pct": 2.122,
+   "median_in_degree": 6.0,
    "median_out_degree": 2.0,
    "p99_out_degree": 49.0
   },
@@ -384,63 +384,63 @@
    "dataset": "malecns",
    "population": "central",
    "criterion": ">= 1 syn",
-   "edges": 8652823,
+   "edges": 9034834,
    "edges_pct": 100.0,
    "synapses_pct": 100.0,
-   "neurons_isolated": 9,
-   "isolated_pct": 0.021,
-   "median_in_degree": 153.0,
+   "neurons_isolated": 72,
+   "isolated_pct": 0.158,
+   "median_in_degree": 151.0,
    "median_out_degree": 158.0,
-   "p99_out_degree": 853.0
+   "p99_out_degree": 858.59
   },
   {
    "dataset": "malecns",
    "population": "central",
    "criterion": ">= 5 syn",
-   "edges": 2084517,
-   "edges_pct": 24.091,
-   "synapses_pct": 75.61,
-   "neurons_isolated": 207,
-   "isolated_pct": 0.475,
-   "median_in_degree": 26.0,
+   "edges": 2189226,
+   "edges_pct": 24.231,
+   "synapses_pct": 75.824,
+   "neurons_isolated": 335,
+   "isolated_pct": 0.734,
+   "median_in_degree": 25.0,
    "median_out_degree": 33.0,
-   "p99_out_degree": 261.0
+   "p99_out_degree": 261.59
   },
   {
    "dataset": "malecns",
    "population": "central",
    "criterion": ">= 10 syn",
-   "edges": 1025959,
-   "edges_pct": 11.857,
-   "synapses_pct": 60.77,
-   "neurons_isolated": 717,
-   "isolated_pct": 1.644,
+   "edges": 1081343,
+   "edges_pct": 11.969,
+   "synapses_pct": 61.054,
+   "neurons_isolated": 910,
+   "isolated_pct": 1.994,
    "median_in_degree": 9.0,
    "median_out_degree": 13.0,
-   "p99_out_degree": 157.0
+   "p99_out_degree": 156.0
   },
   {
    "dataset": "malecns",
    "population": "central",
    "criterion": ">= 31 syn",
-   "edges": 245216,
-   "edges_pct": 2.834,
-   "synapses_pct": 33.285,
-   "neurons_isolated": 7391,
-   "isolated_pct": 16.943,
+   "edges": 260104,
+   "edges_pct": 2.879,
+   "synapses_pct": 33.551,
+   "neurons_isolated": 8046,
+   "isolated_pct": 17.629,
    "median_in_degree": 1.0,
    "median_out_degree": 2.0,
-   "p99_out_degree": 48.0
+   "p99_out_degree": 49.0
   },
   {
    "dataset": "malecns",
    "population": "central",
    "criterion": ">= 0.9% of input",
-   "edges": 971505,
-   "edges_pct": 11.228,
-   "synapses_pct": 41.439,
-   "neurons_isolated": 45,
-   "isolated_pct": 0.103,
+   "edges": 1009354,
+   "edges_pct": 11.172,
+   "synapses_pct": 40.743,
+   "neurons_isolated": 118,
+   "isolated_pct": 0.259,
    "median_in_degree": 23.0,
    "median_out_degree": 13.0,
    "p99_out_degree": 155.0
@@ -449,37 +449,37 @@
    "dataset": "malecns",
    "population": "central",
    "criterion": ">= 2.6% of input",
-   "edges": 234339,
-   "edges_pct": 2.708,
-   "synapses_pct": 16.86,
-   "neurons_isolated": 2741,
-   "isolated_pct": 6.283,
+   "edges": 246730,
+   "edges_pct": 2.731,
+   "synapses_pct": 16.23,
+   "neurons_isolated": 2817,
+   "isolated_pct": 6.172,
    "median_in_degree": 5.0,
    "median_out_degree": 1.0,
-   "p99_out_degree": 55.0
+   "p99_out_degree": 56.0
   },
   {
    "dataset": "malecns",
    "population": "optic",
    "criterion": ">= 1 syn",
-   "edges": 11130458,
+   "edges": 11164809,
    "edges_pct": 100.0,
    "synapses_pct": 100.0,
-   "neurons_isolated": 79,
-   "isolated_pct": 0.08,
+   "neurons_isolated": 110,
+   "isolated_pct": 0.111,
    "median_in_degree": 73.0,
    "median_out_degree": 82.0,
-   "p99_out_degree": 637.0
+   "p99_out_degree": 636.29
   },
   {
    "dataset": "malecns",
    "population": "optic",
    "criterion": ">= 5 syn",
-   "edges": 2629540,
-   "edges_pct": 23.625,
-   "synapses_pct": 65.77,
-   "neurons_isolated": 242,
-   "isolated_pct": 0.246,
+   "edges": 2638021,
+   "edges_pct": 23.628,
+   "synapses_pct": 65.78,
+   "neurons_isolated": 270,
+   "isolated_pct": 0.273,
    "median_in_degree": 15.0,
    "median_out_degree": 19.0,
    "p99_out_degree": 140.0
@@ -488,11 +488,11 @@
    "dataset": "malecns",
    "population": "optic",
    "criterion": ">= 10 syn",
-   "edges": 988634,
-   "edges_pct": 8.882,
-   "synapses_pct": 42.408,
-   "neurons_isolated": 1406,
-   "isolated_pct": 1.429,
+   "edges": 992021,
+   "edges_pct": 8.885,
+   "synapses_pct": 42.422,
+   "neurons_isolated": 1440,
+   "isolated_pct": 1.458,
    "median_in_degree": 5.0,
    "median_out_degree": 6.0,
    "p99_out_degree": 56.0
@@ -501,11 +501,11 @@
    "dataset": "malecns",
    "population": "optic",
    "criterion": ">= 31 syn",
-   "edges": 114870,
-   "edges_pct": 1.032,
-   "synapses_pct": 12.846,
-   "neurons_isolated": 42722,
-   "isolated_pct": 43.429,
+   "edges": 115390,
+   "edges_pct": 1.034,
+   "synapses_pct": 12.861,
+   "neurons_isolated": 42910,
+   "isolated_pct": 43.443,
    "median_in_degree": 0.0,
    "median_out_degree": 0.0,
    "p99_out_degree": 13.0
@@ -514,11 +514,11 @@
    "dataset": "malecns",
    "population": "optic",
    "criterion": ">= 0.9% of input",
-   "edges": 2550685,
-   "edges_pct": 22.916,
-   "synapses_pct": 48.871,
-   "neurons_isolated": 91,
-   "isolated_pct": 0.093,
+   "edges": 2558159,
+   "edges_pct": 22.913,
+   "synapses_pct": 48.863,
+   "neurons_isolated": 123,
+   "isolated_pct": 0.125,
    "median_in_degree": 27.0,
    "median_out_degree": 15.0,
    "p99_out_degree": 166.0
@@ -527,159 +527,159 @@
    "dataset": "malecns",
    "population": "optic",
    "criterion": ">= 2.6% of input",
-   "edges": 680007,
-   "edges_pct": 6.109,
-   "synapses_pct": 22.633,
-   "neurons_isolated": 1839,
-   "isolated_pct": 1.869,
+   "edges": 682332,
+   "edges_pct": 6.111,
+   "synapses_pct": 22.64,
+   "neurons_isolated": 1894,
+   "isolated_pct": 1.918,
    "median_in_degree": 7.0,
    "median_out_degree": 2.0,
-   "p99_out_degree": 46.0
+   "p99_out_degree": 45.0
   }
  ],
  "B3": {
   "fafb": {
-   "abs_only": 206014,
-   "rel_only": 684960,
-   "both": 315269,
-   "neither": 4519016,
-   "disagree_pct_of_all": 15.562160593957408,
-   "disagree_pct_of_passing_either": 73.8635581719438
+   "abs_only": 213225,
+   "rel_only": 695807,
+   "both": 323834,
+   "neither": 4654029,
+   "disagree_pct_of_all": 15.441620752535929,
+   "disagree_pct_of_passing_either": 73.73323621545245
   },
   "malecns": {
-   "abs_only": 529942,
-   "rel_only": 475488,
-   "both": 496017,
-   "neither": 7151376,
-   "disagree_pct_of_all": 11.619676029429932,
-   "disagree_pct_of_passing_either": 66.96406866176429
+   "abs_only": 573112,
+   "rel_only": 501123,
+   "both": 508231,
+   "neither": 7452368,
+   "disagree_pct_of_all": 11.889925149703913,
+   "disagree_pct_of_passing_either": 67.88360697796982
   }
  },
  "B4": {
   "fafb": {
    "tau": 10,
-   "edges_share": 0.09104968002320943,
-   "synapses_share": 0.5373616515161432
+   "edges_share": 0.09122958707434055,
+   "synapses_share": 0.5376286895298558
   },
   "malecns": {
    "tau": 10,
-   "edges_share": 0.11856928080003486,
-   "synapses_share": 0.6077000750174517
+   "edges_share": 0.11968598426932914,
+   "synapses_share": 0.6105398997436814
   }
  },
  "B5": {
   "tau10": {
-   "pairs_either": 141852,
-   "pairs_both": 76603,
-   "only_a": 26753,
-   "only_b": 38496,
-   "pearson_r_log10": 0.7916598264256784,
-   "share_diff_gt_30pct": 0.5633460830515776,
-   "median_log2_b_over_a": 0.10691520391651188
+   "pairs_either": 144919,
+   "pairs_both": 78520,
+   "only_a": 27145,
+   "only_b": 39254,
+   "pearson_r_log10": 0.7925616810104406,
+   "share_diff_gt_30pct": 0.5627228731533367,
+   "median_log2_b_over_a": 0.1062290456112412
   },
   "tau1": {
-   "pairs_either": 1630121,
-   "pairs_both": 610890,
-   "only_a": 483285,
-   "only_b": 535946,
-   "pearson_r_log10": 0.7734380709537889,
-   "share_diff_gt_30pct": 0.683442190901799,
+   "pairs_either": 1656860,
+   "pairs_both": 622698,
+   "only_a": 489733,
+   "only_b": 544429,
+   "pearson_r_log10": 0.773874931647035,
+   "share_diff_gt_30pct": 0.6834484774320778,
    "median_log2_b_over_a": 0.0
   }
  },
  "B6": {
   "tau10": {
-   "pairs_either": 181242,
-   "pairs_both": 79168,
-   "only_a": 23579,
-   "only_b": 78495,
-   "pearson_r_log10": 0.7717664965248733,
-   "share_diff_gt_30pct": 0.721036277283751,
+   "pairs_either": 190696,
+   "pairs_both": 83546,
+   "only_a": 24866,
+   "only_b": 82284,
+   "pearson_r_log10": 0.7692699635056879,
+   "share_diff_gt_30pct": 0.719914777487851,
    "median_log2_b_over_a": 0.5849625007211562,
-   "matched_types": 7026
+   "matched_types": 7325
   },
   "tau1": {
-   "pairs_either": 1533007,
-   "pairs_both": 584516,
-   "only_a": 374703,
-   "only_b": 573788,
-   "pearson_r_log10": 0.7904175811412816,
-   "share_diff_gt_30pct": 0.7549374183084808,
+   "pairs_either": 1605600,
+   "pairs_both": 608564,
+   "only_a": 393023,
+   "only_b": 604013,
+   "pearson_r_log10": 0.7881297087545645,
+   "share_diff_gt_30pct": 0.7549986525657121,
    "median_log2_b_over_a": 0.5849625007211562,
-   "matched_types": 7026
+   "matched_types": 7325
   }
  },
  "B7": {
   "raw": [
    {
     "component": "PC1",
-    "r": 0.4268,
-    "spearman_rho": 0.8587,
-    "explained_variance": 0.0556
+    "r": 0.4247,
+    "spearman_rho": 0.8554,
+    "explained_variance": 0.0552
    },
    {
     "component": "PC2",
-    "r": 0.0897,
-    "spearman_rho": 0.3556,
+    "r": 0.0898,
+    "spearman_rho": 0.3649,
     "explained_variance": 0.0402
    },
    {
     "component": "PC3",
-    "r": -0.3876,
-    "spearman_rho": -0.6145,
-    "explained_variance": 0.0342
+    "r": -0.3937,
+    "spearman_rho": -0.6326,
+    "explained_variance": 0.034
    },
    {
     "component": "PC4",
-    "r": -0.0272,
-    "spearman_rho": -0.2327,
-    "explained_variance": 0.0245
+    "r": -0.0249,
+    "spearman_rho": -0.2176,
+    "explained_variance": 0.0244
    },
    {
     "component": "PC5",
-    "r": 0.0412,
-    "spearman_rho": 0.022,
-    "explained_variance": 0.0234
+    "r": 0.0375,
+    "spearman_rho": 0.0148,
+    "explained_variance": 0.0233
    }
   ],
   "normalised_rows": [
    {
     "component": "PC1",
-    "r": -0.002,
-    "spearman_rho": -0.0473,
-    "explained_variance": 0.0363
+    "r": -0.0032,
+    "spearman_rho": -0.0475,
+    "explained_variance": 0.0362
    },
    {
     "component": "PC2",
-    "r": -0.1217,
-    "spearman_rho": -0.2239,
-    "explained_variance": 0.0336
+    "r": -0.1247,
+    "spearman_rho": -0.2334,
+    "explained_variance": 0.0337
    },
    {
     "component": "PC3",
-    "r": 0.2268,
-    "spearman_rho": 0.2603,
-    "explained_variance": 0.0239
+    "r": 0.2179,
+    "spearman_rho": 0.2467,
+    "explained_variance": 0.0238
    },
    {
     "component": "PC4",
-    "r": -0.0099,
-    "spearman_rho": -0.0483,
-    "explained_variance": 0.0208
+    "r": -0.003,
+    "spearman_rho": -0.0449,
+    "explained_variance": 0.0211
    },
    {
     "component": "PC5",
-    "r": 0.0089,
-    "spearman_rho": -0.0213,
+    "r": -0.0119,
+    "spearman_rho": -0.0615,
     "explained_variance": 0.0202
    }
   ],
   "info": {
-   "neurons": 43871,
+   "neurons": 45172,
    "columns": 162
   },
   "info_normalised": {
-   "neurons": 43871,
+   "neurons": 45172,
    "columns": 158
   }
  }
