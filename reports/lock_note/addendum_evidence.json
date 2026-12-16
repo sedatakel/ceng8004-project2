@@ -1,0 +1,220 @@
+{
+  "fafb": {
+    "central": 45203,
+    "nonnull": {
+      "tau5": 44079,
+      "tau10": 40876,
+      "tau31": 24395,
+      "frac0.009": 45135,
+      "frac0.026": 44706
+    },
+    "fixed_set": 24154,
+    "fixed_set_pct": 53.4,
+    "fixed_set_without_kc": 22434,
+    "kc_central": 5177,
+    "kc_in_fixed": 1720,
+    "median_log10_size": {
+      "central": 2.76,
+      "fixed": 3.05,
+      "dropped": 2.508
+    },
+    "labels_central": {
+      "hemilineage": {
+        "labelled": 35547,
+        "values": 214,
+        "values_ge5": 202
+      },
+      "cell_class": {
+        "labelled": 18775,
+        "values": 29,
+        "values_ge5": 25
+      },
+      "cell_type": {
+        "labelled": 44310,
+        "values": 8365,
+        "values_ge5": 1902
+      }
+    },
+    "labels_fixed": {
+      "hemilineage": {
+        "labelled": 21237,
+        "values": 214,
+        "values_ge5": 199
+      },
+      "cell_class": {
+        "labelled": 7251,
+        "values": 28,
+        "values_ge5": 24
+      },
+      "cell_type": {
+        "labelled": 24033,
+        "values": 6924,
+        "values_ge5": 881
+      }
+    },
+    "neuropil_columns_tau10": {
+      "side_specific": 77,
+      "canonical": 43,
+      "canonical_names": [
+        "AL",
+        "AME",
+        "AMMC",
+        "AOTU",
+        "ATL",
+        "AVLP",
+        "BU",
+        "CAN",
+        "CRE",
+        "EB",
+        "EPA",
+        "FB",
+        "FLA",
+        "GA",
+        "GNG",
+        "GOR",
+        "IB",
+        "ICL",
+        "IPS",
+        "LA",
+        "LAL",
+        "LH",
+        "LO",
+        "LOP",
+        "MB_CA",
+        "MB_ML",
+        "MB_PED",
+        "MB_VL",
+        "ME",
+        "NO",
+        "OCG",
+        "PB",
+        "PLP",
+        "PRW",
+        "PVLP",
+        "SAD",
+        "SCL",
+        "SIP",
+        "SLP",
+        "SMP",
+        "SPS",
+        "VES",
+        "WED"
+      ]
+    },
+    "mirror_twins": {
+      "types": 4290,
+      "sd_log2": 0.514,
+      "median_abs_log2": 0.181,
+      "share_gt_30pct": 0.228
+    },
+    "edges_kept_tau10_all_partners": 1066822
+  },
+  "malecns": {
+    "central": 45642,
+    "nonnull": {
+      "tau5": 45311,
+      "tau10": 44741,
+      "tau31": 37815,
+      "frac0.009": 45551,
+      "frac0.026": 44238
+    },
+    "fixed_set": 36723,
+    "fixed_set_pct": 80.5,
+    "fixed_set_without_kc": 32681,
+    "kc_central": 4064,
+    "kc_in_fixed": 4042,
+    "median_log10_size": {
+      "central": 3.106,
+      "fixed": 3.166,
+      "dropped": 2.761
+    },
+    "labels_central": {
+      "hemilineage": {
+        "labelled": 36183,
+        "values": 202,
+        "values_ge5": 195
+      },
+      "cell_class": {
+        "labelled": 13934,
+        "values": 18,
+        "values_ge5": 17
+      },
+      "cell_type": {
+        "labelled": 44561,
+        "values": 8134,
+        "values_ge5": 2099
+      }
+    },
+    "labels_fixed": {
+      "hemilineage": {
+        "labelled": 30677,
+        "values": 202,
+        "values_ge5": 195
+      },
+      "cell_class": {
+        "labelled": 10473,
+        "values": 17,
+        "values_ge5": 17
+      },
+      "cell_type": {
+        "labelled": 36022,
+        "values": 7812,
+        "values_ge5": 1583
+      }
+    },
+    "neuropil_columns_tau10": {
+      "side_specific": 81,
+      "canonical": 41,
+      "canonical_names": [
+        "AL",
+        "AME",
+        "AOTU",
+        "ATL",
+        "AVLP",
+        "BU",
+        "CAN",
+        "CRE",
+        "CentralBrain-unspecified",
+        "EB",
+        "EPA",
+        "FB",
+        "FLA",
+        "GNG",
+        "GOR",
+        "IB",
+        "ICL",
+        "IPS",
+        "LAL",
+        "LH",
+        "LO",
+        "LOP",
+        "MB_CA",
+        "MB_ML",
+        "MB_PED",
+        "MB_VL",
+        "ME",
+        "NO",
+        "Optic-unspecified",
+        "PB",
+        "PLP",
+        "PRW",
+        "PVLP",
+        "SAD",
+        "SCL",
+        "SIP",
+        "SLP",
+        "SMP",
+        "SPS",
+        "VES",
+        "WED"
+      ]
+    },
+    "mirror_twins": {
+      "types": 4061,
+      "sd_log2": 0.304,
+      "median_abs_log2": 0.133,
+      "share_gt_30pct": 0.091
+    },
+    "edges_kept_tau10_all_partners": 2190021
+  }
+}
