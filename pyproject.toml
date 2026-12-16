@@ -28,3 +28,9 @@ package = false
 # Intel macOS: cryptography >= 49 ships no x86_64 macOS wheel and would need Rust to build.
 no-build-package = ["cryptography"]
 constraint-dependencies = ["cryptography<49"]
+
+[dependency-groups]
+dev = [
+    "nbconvert>=7.18.0",
+    "typst>=0.15.2",
+]

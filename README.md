@@ -31,7 +31,7 @@ Bulk download addresses:
 curl -LsSf https://astral.sh/uv/install.sh | sh     # uv; Homebrew builds Rust from source on Intel macOS
 uv sync                                             # Python 3.12 + locked packages (.venv)
 cp .env.example .env                                # then paste CAVE_TOKEN and NEUPRINT_APPLICATION_CREDENTIALS
-uv run pytest eda_shared/tests                      # 49 tests must pass (eda_shared v0.2.0)
+uv run pytest eda_shared/tests tests                # 55 tests: 49 shared (eda_shared v0.2.0) + 6 week 9 checks
 ```
 
 In VS Code select `.venv` (Python 3.12) as the notebook kernel. Tokens live only in the gitignored `.env`.
@@ -144,3 +144,43 @@ The v0.1.1 rule (FAFB from edgeroi) is no longer used.
 `notebooks/eda_B.ipynb` regenerates every figure in `figures/eda/B*` and every table in `reports/eda_B_tables/`
 from the cache, with no network calls; rerun on the corrected tables (v0.1.1 outputs kept in `figures/eda/v0.1.1/`
 and `reports/v0.1.1/`). Summary: `reports/eda_B.md`. Numbers: `reports/eda_B_numbers.json`.
+
+## Week 9 — naive result and failure argument (tag `week9`)
+
+Report: `reports/week9/report/week9_report.pdf`; slides: `reports/week9/slides/week9_slides.pdf` (Typst sources alongside, numbers generated into `reports/week9/report/numbers.typ`).
+Figures: `figures/week9/`. Fits: `reports/week9/results.jsonl`; summaries: `reports/week9/summary_*.csv`.
+
+**Lock-note choices in force** (lock note `reports/lock_note/lock_note_project2.md`, addendum
+`reports/lock_note/lock_note_project2_addendum.md`):
+
+| Item | Choice |
+|---|---|
+| Population | Central brain: `is_optic == False`, known region (FAFB 45,203; MaleCNS 45,642) |
+| Threshold | τ = 10 synapses per neuron pair (after summing over neuropils); sweep τ = 5, 10, 31 and 0.9%, 2.6% of input |
+| Features | In/out synapses per canonical neuropil over kept pairs, partners anywhere; MaleCNS brain part only |
+| Missing values | No kept edge → null profile, leaves both tables |
+| Neuron sets | Headline: non-null at τ = 10 (40,876 / 44,741). Sweep: non-null under all five criteria (24,154 / 36,723) |
+| K-means | `KMeans(init="k-means++", n_init=10, max_iter=300, tol=1e-4)`, K ∈ {25, 50, 100, 200}, seeds 0–4; no scaling (primary), StandardScaler (check) |
+| Labels | Hemilineage (primary; `primary`/`putative_primary` = unlabelled), cell_class, cell_type (circular, reported only) |
+| Baselines | Random partition (100 permutations); degree-preserving null (`randomise_edges`, seeds 0–4) |
+| Uncertainty | Five seeds; 200 bootstrap samples of cell types |
+| Kenyon cells | Every result with and without |
+| Cross-dataset | 39 shared neuropils; primary 0.9% of input; check τ = 10 FAFB vs τ = 15 MaleCNS |
+| Split | 5 folds grouped by cell type, `reports/week9/folds_<ds>.csv` (for week 11) |
+
+**Stated deviations.** Week 11 GMM seeded with hemilineage, not cell type; optic lobes not clustered in week 9 (labels
+absent); lock note column count corrected (canonical neuropils). See the report's appendix.
+
+**Rerun** (from the cache, no network):
+
+```bash
+uv run pytest eda_shared/tests tests
+uv run python -m src.week9 build        # feature tables, neuron sets, folds (~15 min)
+uv run python -m src.week9 run          # all K-means fits (about 4 h per dataset on a 4-core laptop; resumable; run `run fafb` and `run malecns` in parallel)
+uv run python -m src.week9_figures      # figures/week9, reports/week9/summary_*.csv
+uv run python -m src.week9_report       # report numbers, report and slides PDFs
+```
+
+`notebooks/week9_naive.ipynb` reruns the figures, tables and report from `results.jsonl` and refits one headline
+partition to check it. Step 0 matches every FAFB reference number; comparison with the group's posted table is pending.
+
