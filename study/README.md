@@ -2,8 +2,9 @@
 
 Bu klasör projeyi **anlamak, anlatabilmek ve sonraki adımları tasarlayabilmek** için hazırlandı. Veri ya da
 token gerekmez. Tek çalıştırılabilir parça `toy/oyuncak_deney.py` (yalnızca `pip install numpy scikit-learn`).
-Rapor ve sunumun kendisi: `../reports/week9/report/week9_report.pdf`, `../reports/week9/slides/week9_slides.pdf`;
-figürler `../figures/week9/`. Bunlar repoda `week9` etiketinde de var.
+Rapor, sunum, figürler, lock note, addendum, EDA B ve Step 0: zip paketinde `materyal/` klasöründe; repoda
+`reports/week9/report/week9_report.pdf`, `reports/week9/slides/week9_slides.pdf`, `figures/week9/`, `reports/`
+(etiket `week9`).
 
 ## Tek paragrafta proje
 
