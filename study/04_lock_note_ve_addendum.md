@@ -14,7 +14,8 @@ Kaynaklar: `reports/lock_note/lock_note_project2.md` (5 Kasım, gönderildi, de�
 
 ### 1. Eşik (threshold)
 - **Karar:** Varsayılan τ = 10 sinaps, mutlak, nöron çiftine nöropiller toplandıktan sonra (D8). Duyarlılık
-  τ = 5 ve τ = 31. τ altındaki çift "yok" değil **"gözlenmedi"**.
+  taraması beş kriter: mutlak τ = 5, 10, 31 ve göreli f = %0,9, %2,6 (hedefin girdisinin payı; addendum).
+  τ altındaki çift "yok" değil **"gözlenmedi"**.
 - **Neden:** 10 ve 31 yayınlanmış kalıcılık eşikleri (Schlegel ve ark. 2024: bu eşiklerin üstündeki tip
   bağlantıları hayvanlar arasında > %90 ve %99 korunuyor); 5, FAFB'nin yayınlanan kenar sayımı eşiği. Brif "alanın
   standart eşiklerinde sonuçlar nasıl değişir" diye soruyor.
@@ -24,6 +25,11 @@ Kaynaklar: `reports/lock_note/lock_note_project2.md` (5 Kasım, gönderildi, de�
   τ = 31'de çok nöron boşalıyor (B2).
 - **Hoca sorarsa "neden 10?":** "Alanın kalıcılık eşiği; B2'de iki veri setinde de grafı kullanılabilir bırakan
   en yüksek standart değer. Seçimi sonuca göre yapmadık; tarama ile duyarlılığı raporluyoruz."
+- **Hoca sorarsa "rehber 1 sinaps diyor, neden 5?":** Biyoloji rehberi §6 duyarlılık için 1 sinaps ve %2,6
+  öneriyor; EDA B buna uydu (D11), kümeleme taraması ise 1 yerine 5 kullanıyor. Cevap: "τ = 1 has only 42%
+  persistence, so it mostly adds unreliable edges, and FlyWire's own released edge list starts at 5. We kept
+  2.6% from the guide as the strict end, and used 5 as the permissive end because it's the lowest threshold the
+  data provider itself publishes." Bu gerekçe lock note'ta yazılı değil; Week 11'de açıkça beyan edilmeli.
 - **"Gözlenmedi" ne demek?** Eşik altı çift sıfır ağırlıklı bir bağlantı değil, güvenilir biçimde ölçemediğimiz
   bir bağlantı. Profili, eşiği geçen ("kept") kenarlardan kuruyoruz; diğerleri profile hiç girmiyor.
 
