@@ -58,6 +58,40 @@ Kaynaklar: `reports/lock_note/lock_note_project2.md` (5 Kasım, gönderildi, de�
 ### 5. Bölge eşitlikleri
 - Paylaşılan alfabetik kural; bölge sadece `is_optic` üzerinden giriyor, eşitlikler nadiren optik sınırını
   geçiyor (11 / 8).
+- **Not: tek bölge özellik değil.** Kümeleme bölge etiketini (argmax) hiç görmüyor; profil vektörü sinapsların
+  her nöropile dağılımını taşıyor (34-33-33 dağılan bir nöron profilde tam olarak 0,34 / 0,33 / 0,33). Argmax
+  sadece popülasyon kararında (`is_optic`, Karar 2) kullanılıyor.
+- **Zayıf nokta: neredeyse-eşitlikler.** 11 / 8 yalnızca **tam** eşitlikleri sayıyor. Optik payı %51, merkezi payı
+  %49 olan bir nöron argmax ile "optik" olur ve kümelemeden tamamen çıkar; sınırdaki görsel projeksiyon nöronları
+  (FlyWire'da 8.053) bu bölgede. Yani "kural en fazla 11 nöronu etkiler" argümanı eksik. Popülasyon kararı
+  evet/hayır olmak zorunda, ama eşik tartışmalı.
+- **Week 11 kontrolü (yapıldı, 17 Aralık; `src/optic_share.py`, `reports/week11/`).** Optik payı = optik
+  nöropillerdeki girdi + çıktı / tüm beyin nöropilleri (bölge kuralıyla aynı sayım).
+
+  | | FAFB | MaleCNS |
+  |---|---|---|
+  | Tam eşitlik, optik sınırını geçen | 11 | 8 |
+  | Optik payı %40–60 (merkezi / optik) | 2.444 (1.054 / 1.390) | 2.340 (1.163 / 1.177) |
+  | Argmax "merkezi" ama optik pay > %50 | 322 | 440 |
+  | Argmax "optik" ama optik pay < %50 | 674 | 472 |
+  | Başlık setinde %40–60 bandı | 1.034 / 40.876 (%2,5) | 1.162 / 44.741 (%2,6) |
+
+  Bandın merkezi tarafı neredeyse tamamen **görsel projeksiyon nöronu** (1.048 / 1.054 FAFB, 1.158 / 1.163
+  MaleCNS); KC yok. Başlık KMeans'i (τ = 10, KC'li, raw ve norm, K 25–200, 5 seed) bu nöronlar olmadan yeniden
+  çalıştırıldı; Week 9 bölümü aynı nöronlarla sınırlanarak karşılaştırıldı:
+  - Hemilineage ARI değişmiyor: raw 0,003–0,040, norm 0,14–0,19; her K'da farklar ≤ 0,007.
+  - Ham KMeans'te dev küme duruyor: en büyük küme payı K = 25'te %87 (FAFB) / %83 (MaleCNS), öncesi %87 / %83.
+  - Boyut bağımlılığı (MI payı) aynı (ör. FAFB raw K = 100: 0,258 vs 0,248).
+  - Yeni bölüm ile Week 9 bölümü arası ARI 0,71–0,90; Week 9'un **seed'ler arası** uyumu 0,67–0,90. Bant
+    nöronlarını çıkarmak bölümü seed değiştirmekten fazla değiştirmiyor.
+  - Tek fark: MaleCNS raw, K = 100 / 200'de cell_class ARI düşüyor (0,22 → 0,16; 0,39 → 0,33). Bu hücrede
+    seed uyumu da en düşük (0,67); hemilineage sonucu değişmiyor.
+  **Sonuç:** argüman eksikti ama Week 9 bulgusu sınırdaki nöronlara bağlı değil.
+- **Hoca sorarsa "sınırdaki nöronlar ne oldu?":** "The single region is never a feature; clustering sees the full
+  per-neuropil distribution. It only decides optic vs central, where a yes/no is unavoidable. Exact ties crossing
+  that line are 11 / 8, but near-ties are not: about 1,000 central neurons per dataset have a 40–60% optic share,
+  almost all visual projection neurons, 2.5% of the headline set. Refitting without them leaves hemilineage ARI,
+  the giant raw cluster and size dependence unchanged, and moves the partition no more than a change of seed does."
 
 ### 6. Bölme (split)
 - **Karar:** Denetimsiz kümelemede bölme yok. Yarı denetimli GMM'de 5 katman (fold) **cell_type'a göre

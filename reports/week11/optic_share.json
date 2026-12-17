@@ -1,0 +1,162 @@
+{
+  "band": [
+    0.4,
+    0.6
+  ],
+  "wide": [
+    0.3,
+    0.7
+  ],
+  "fafb": {
+    "neurons": 138974,
+    "central": 45203,
+    "optic": 93771,
+    "missing_share": 0,
+    "histogram_percent": {
+      "0-10": {
+        "central": 42058,
+        "optic": 0
+      },
+      "10-20": {
+        "central": 335,
+        "optic": 0
+      },
+      "20-30": {
+        "central": 740,
+        "optic": 27
+      },
+      "30-40": {
+        "central": 955,
+        "optic": 127
+      },
+      "40-50": {
+        "central": 790,
+        "optic": 520
+      },
+      "50-60": {
+        "central": 264,
+        "optic": 870
+      },
+      "60-70": {
+        "central": 61,
+        "optic": 1069
+      },
+      "70-80": {
+        "central": 0,
+        "optic": 742
+      },
+      "80-90": {
+        "central": 0,
+        "optic": 903
+      },
+      "90-100": {
+        "central": 0,
+        "optic": 89513
+      }
+    },
+    "band_40_60": {
+      "all": 2444,
+      "central": 1054,
+      "optic": 1390
+    },
+    "band_30_70": {
+      "all": 4656,
+      "central": 2070,
+      "optic": 2586
+    },
+    "argmax_central_but_optic_majority": 322,
+    "argmax_optic_but_central_majority": 674,
+    "band_central_super_class": {
+      "visual_projection": 1048,
+      "visual_centrifugal": 6
+    },
+    "band_optic_super_class": {
+      "visual_projection": 1334,
+      "visual_centrifugal": 52,
+      "descending": 3,
+      "ascending": 1
+    },
+    "headline": {
+      "n": 40876,
+      "band_40_60": 1034,
+      "band_30_70": 2030,
+      "kenyon_cells_in_band": 0
+    }
+  },
+  "malecns": {
+    "neurons": 144414,
+    "central": 45642,
+    "optic": 98772,
+    "missing_share": 0,
+    "histogram_percent": {
+      "0-10": {
+        "central": 41042,
+        "optic": 0
+      },
+      "10-20": {
+        "central": 887,
+        "optic": 0
+      },
+      "20-30": {
+        "central": 1177,
+        "optic": 26
+      },
+      "30-40": {
+        "central": 1345,
+        "optic": 130
+      },
+      "40-50": {
+        "central": 751,
+        "optic": 316
+      },
+      "50-60": {
+        "central": 412,
+        "optic": 861
+      },
+      "60-70": {
+        "central": 28,
+        "optic": 688
+      },
+      "70-80": {
+        "central": 0,
+        "optic": 690
+      },
+      "80-90": {
+        "central": 0,
+        "optic": 837
+      },
+      "90-100": {
+        "central": 0,
+        "optic": 95224
+      }
+    },
+    "band_40_60": {
+      "all": 2340,
+      "central": 1163,
+      "optic": 1177
+    },
+    "band_30_70": {
+      "all": 4531,
+      "central": 2536,
+      "optic": 1995
+    },
+    "argmax_central_but_optic_majority": 440,
+    "argmax_optic_but_central_majority": 472,
+    "band_central_super_class": {
+      "visual_projection": 1158,
+      "visual_centrifugal": 4,
+      "efferent": 1
+    },
+    "band_optic_super_class": {
+      "visual_projection": 1122,
+      "visual_centrifugal": 52,
+      "optic": 3
+    },
+    "headline": {
+      "n": 44741,
+      "band_40_60": 1162,
+      "band_30_70": 2534,
+      "kenyon_cells_in_band": 0
+    }
+  }
+}
